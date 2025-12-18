@@ -1,55 +1,457 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Constitution — Project Governance & Rules
+
+<!-- Sync Impact Report:
+Version change: N/A (new file) → 1.0.0
+Added sections: All sections below
+Templates requiring updates: N/A (new file)
+-->
+
+## Project Overview
+
+**Purpose**: Establish governance rules for the "Physical AI & Humanoid Robotics — Unified Book + RAG Chatbot" project.
+
+**Scope**: This constitution governs all aspects of development, deployment, and maintenance of the textbook project built with Docusaurus + Context7, integrated with Claude Code and Spec-Kit Plus, FastAPI backend, Neon Serverless Postgres, Qdrant Cloud, and Better-Auth.
+
+**Responsible Role**: Project Maintainers
+**Enforcement Mechanism**: Spec-Kit Plus validation (`sp.tasks -> "governance-check"`)
+**Remediation Steps**: Non-compliance issues must be escalated to project maintainers within 48 hours.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Open Education and Safety First
+Educational content must be freely accessible while prioritizing user safety in all physical robotics applications; all content includes proper safety warnings and disclaimers; safety compliance is non-negotiable.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Privacy by Design
+User data collection is minimized and encrypted; user consent is required for personalization; data retention follows strict timelines with user-controlled deletion rights.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Quality and Accessibility (NON-NEGOTIABLE)
+All content and code must meet WCAG 2.1 AA accessibility standards; comprehensive testing required before deployment; quality gates must be passed for all releases.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Transparent AI Systems
+AI-generated content and RAG responses must include proper attribution and citations; model limitations and potential biases must be disclosed; no hallucination in responses.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Collaborative Development
+Open-source principles guide development; contributions follow standardized processes; peer review ensures quality and adherence to safety standards.
 
-### [PRINCIPLE_6_NAME]
+### VI. Modular Architecture
+System components are designed for independence and reusability; APIs follow consistent patterns; services maintain clear separation of concerns.
 
+## Licensing & Intellectual Property
 
-[PRINCIPLE__DESCRIPTION]
+### Content License
+**Policy**: All textbook content is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) [DEFAULT — changeable].
+**Purpose**: Enable open collaboration and sharing of educational content.
+**Scope**: All textual content, diagrams, and educational materials in the textbook.
+**Responsible Role**: Content Authors
+**Enforcement Mechanism**: Automated license header check in CI (`sp.tasks -> "license-validation"`)
+**Remediation Steps**: Add proper CC BY-SA 4.0 attribution headers to content files.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Code License
+**Policy**: All source code is licensed under MIT License [DEFAULT — changeable].
+**Purpose**: Enable open-source reuse and modification of technical implementations.
+**Scope**: All source code files, including Docusaurus themes, FastAPI services, and integration code.
+**Responsible Role**: Code Contributors
+**Enforcement Mechanism**: License validation GitHub Action
+**Remediation Steps**: Add MIT license headers to all code files.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow & Branching
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Branching Model
+**Policy**: Use GitFlow-inspired branching with `main` (protected), `develop` for integration, and `feature/*` for work [DEFAULT — changeable].
+**Purpose**: Maintain stable production releases while enabling parallel development.
+**Scope**: All Git operations and pull requests.
+**Responsible Role**: All Developers
+**Enforcement Mechanism**: Protected branch rules in GitHub
+**Remediation Steps**: Follow branching guidelines; create feature branches from develop.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### CI Checks Required
+**Policy**: All commits must pass required CI checks: lint, unit tests, build, docs build, accessibility (axe), dependency scan, secret scan [DEFAULT — changeable].
+**Purpose**: Ensure code quality and security before merging.
+**Scope**: All pull requests and commits to protected branches.
+**Responsible Role**: All Contributors
+**Enforcement Mechanism**: GitHub Actions with required status checks
+**Remediation Steps**: Fix failing checks before requesting review.
+
+## Safety & Legal Requirements for Physical Robotics
+
+### Safety Warnings
+**Policy**: All physical robotics content must include explicit safety warnings and disclaimers.
+**Purpose**: Prevent injury and establish liability boundaries for experimental robotics content.
+**Scope**: All chapters involving physical robot construction, testing, or operation.
+**Responsible Role**: Content Authors, Safety Reviewers
+**Enforcement Mechanism**: `sp.tasks -> "safety-warning-validation"` - automated check for safety disclaimers
+**Remediation Steps**: Add required safety warnings before content publication.
+
+### Liability Disclaimers
+**Policy**: All physical robotics experiments require explicit liability disclaimers stating that readers assume all risks.
+**Purpose**: Limit project liability for physical harm resulting from robotics experiments.
+**Scope**: All practical exercises, lab guides, and hands-on robotics content.
+**Responsible Role**: Content Authors, Legal Reviewers
+**Enforcement Mechanism**: Template validation for disclaimer inclusion
+**Remediation Steps**: Include required disclaimers in all physical robotics content.
+
+### Lab Sign-off Requirements
+**Policy**: All physical robotics labs require institutional or supervisor sign-off before implementation.
+**Purpose**: Ensure proper oversight for potentially dangerous experiments.
+**Scope**: University/course implementations, institutional deployments.
+**Responsible Role**: Course Instructors, Safety Officers
+**Enforcement Mechanism**: Documentation requirement in lab setup procedures
+**Remediation Steps**: Obtain proper approvals before conducting physical robotics labs.
+
+## Privacy & Data Protection
+
+### User Background Collection
+**Policy**: Collect only essential user background information during signup: name, email, hardware/software experience level, academic/professional background.
+**Purpose**: Enable content personalization while minimizing data collection.
+**Scope**: Better-Auth user profiles and Neon database storage.
+**Responsible Role**: Backend Developers, Privacy Officer
+**Enforcement Mechanism**: `sp.tasks -> "privacy-data-validation"` - validate collected fields
+**Remediation Steps**: Remove any non-essential data fields from signup process.
+
+### Data Storage & Encryption
+**Policy**: All user data must be encrypted at rest (AES-256) and in transit (TLS 1.3) [DEFAULT — changeable].
+**Purpose**: Protect user privacy and comply with data protection regulations.
+**Scope**: Neon Serverless Postgres storage and API communications.
+**Responsible Role**: Backend Developers, Security Team
+**Enforcement Mechanism**: Security scanning tools and encryption validation
+**Remediation Steps**: Implement proper encryption if not already in place.
+
+### Data Deletion & Consent
+**Policy**: User data retention is 365 days unless user requests earlier deletion [DEFAULT — changeable]. Users must consent to data collection for personalization.
+**Purpose**: Comply with privacy regulations and respect user preferences.
+**Scope**: All user data in Neon database.
+**Responsible Role**: Backend Developers, Privacy Officer
+**Enforcement Mechanism**: Automated cleanup jobs and consent tracking
+**Remediation Steps**: Implement data deletion mechanisms and consent tracking.
+
+## Agent & Subagent Governance
+
+### Permissions & Scope Limiting
+**Policy**: Claude Code subagents must operate within defined scopes with limited permissions to prevent unauthorized system access.
+**Purpose**: Maintain security and prevent unintended system modifications.
+**Scope**: All Claude Code agent operations and subagent executions.
+**Responsible Role**: Security Team, Infrastructure Maintainers
+**Enforcement Mechanism**: Agent permission validation in Claude Code configuration
+**Remediation Steps**: Configure proper agent scopes and permissions.
+
+### Sandboxing & Logging
+**Policy**: All agent operations must be logged and executed in isolated environments where possible.
+**Purpose**: Enable audit trails and prevent system contamination.
+**Scope**: All Claude Code agent activities.
+**Responsible Role**: Infrastructure Team, Security Team
+**Enforcement Mechanism**: Mandatory logging configuration and sandbox validation
+**Remediation Steps**: Implement proper logging and isolation mechanisms.
+
+### Emergency Kill-Switch
+**Policy**: All agents must have an emergency termination capability accessible to designated operators.
+**Purpose**: Enable rapid response to unexpected agent behavior.
+**Scope**: All active agent processes.
+**Responsible Role**: Operations Team, Security Team
+**Enforcement Mechanism**: `agent_kill_switch: true` in configuration
+**Remediation Steps**: Implement kill-switch functionality for all agents.
+
+## RAG System Governance
+
+### Chunking Policy
+**Policy**: Content chunks must be between 250-500 words with semantic boundaries preserved.
+**Purpose**: Optimize retrieval quality and maintain content coherence.
+**Scope**: Qdrant vector database content indexing.
+**Responsible Role**: Content Engineers, Search Team
+**Enforcement Mechanism**: `sp.tasks -> "chunk-validation"` - validate chunk sizes
+**Remediation Steps**: Adjust chunking algorithm to meet size requirements.
+
+### Embedding Model Attribution
+**Policy**: All embeddings must include explicit model attribution in metadata [MANDATORY].
+**Purpose**: Ensure transparency about AI model usage and potential biases.
+**Scope**: Qdrant vector database records.
+**Responsible Role**: ML Engineers, Content Engineers
+**Enforcement Mechanism**: Metadata validation during ingestion
+**Remediation Steps**: Add model attribution to all embedding metadata.
+
+### Citation Policy
+**Policy**: All RAG responses must cite source documents with precise location references.
+**Purpose**: Maintain academic integrity and enable fact-checking.
+**Scope**: Chatbot response generation.
+**Responsible Role**: NLP Team, Frontend Team
+**Enforcement Mechanism**: Citation validation in response generation pipeline
+**Remediation Steps**: Implement proper citation tracking in RAG pipeline.
+
+### Fallback Behavior
+**Policy**: When no relevant matches found, system must indicate inability to answer rather than hallucinate.
+**Purpose**: Maintain accuracy and prevent misinformation.
+**Scope**: Chatbot query processing.
+**Responsible Role**: NLP Team, Backend Team
+**Enforcement Mechanism**: Fallback response validation in QA system
+**Remediation Steps**: Implement proper confidence thresholding.
+
+### User-Selected Text Q&A
+**Policy**: When users select text for Q&A, that content must not be stored or used for training purposes.
+**Purpose**: Protect user privacy and prevent unauthorized data collection.
+**Scope**: Frontend text selection and backend processing.
+**Responsible Role**: Frontend Team, Backend Team
+**Enforcement Mechanism**: Privacy validation for selected text handling
+**Remediation Steps**: Ensure selected text is processed temporarily without storage.
+
+## Contribution Guidelines
+
+### Code of Conduct
+**Policy**: All contributions must follow the Contributor Covenant v2.1.
+**Purpose**: Maintain inclusive and respectful community.
+**Scope**: All project interactions and contributions.
+**Responsible Role**: Community Moderators
+**Enforcement Mechanism**: Automated PR comment with CoC link
+**Remediation Steps**: Address violations per moderation guidelines.
+
+### PR Review Policy
+**Policy**: All PRs require at least 2 approvals for code changes, 1 approval for content changes.
+**Purpose**: Ensure quality and maintain standards.
+**Scope**: All pull requests.
+**Responsible Role**: Maintainers, Subject Matter Experts
+**Enforcement Mechanism**: GitHub protected branches with review requirements
+**Remediation Steps**: Request additional reviews when requirements not met.
+
+### Commit Message Standard
+**Policy**: Use conventional commits format: `<type>(<scope>): <subject>` where type is feat|fix|docs|style|refactor|test|chore.
+**Purpose**: Enable automated changelog generation and maintain clarity.
+**Scope**: All commits.
+**Responsible Role**: All Contributors
+**Enforcement Mechanism**: Commit message validation hook
+**Remediation Steps**: Rewrite commit messages to conform to standard.
+
+### Required Labels & Issue Templates
+**Policy**: All issues must use appropriate templates and labels for proper tracking.
+**Purpose**: Maintain organized issue tracking and project management.
+**Scope**: All GitHub issues.
+**Responsible Role**: Issue Creators, Maintainers
+**Enforcement Mechanism**: Required labels GitHub configuration
+**Remediation Steps**: Apply appropriate labels and use templates.
+
+### Critical Change Reviewers
+**Policy**: Security, database schema, and authentication changes require senior maintainer approval.
+**Purpose**: Prevent accidental security vulnerabilities or system instability.
+**Scope**: High-risk changes.
+**Responsible Role**: Senior Maintainers, Security Team
+**Enforcement Mechanism**: CODEOWNERS file with special approval requirements
+**Remediation Steps**: Request senior maintainer review for critical changes.
+
+## CI/CD & Release Governance
+
+### Required Tests
+**Policy**: All releases must pass unit tests, integration tests, accessibility tests (WCAG 2.1 AA), and security scans.
+**Purpose**: Ensure quality, accessibility, and security before deployment.
+**Scope**: All deployments to GitHub Pages.
+**Responsible Role**: All Developers
+**Enforcement Mechanism**: CI/CD pipeline with required checks
+**Remediation Steps**: Fix failing tests before release.
+
+### Security Scanning
+**Policy**: All code must pass dependency vulnerability scans and secret detection.
+**Purpose**: Prevent security vulnerabilities in production.
+**Scope**: All code changes.
+**Responsible Role**: All Developers
+**Enforcement Mechanism**: GitHub Actions security scanning
+**Remediation Steps**: Address security findings before merge.
+
+### Secrets Management
+**Policy**: No secrets in code; use GitHub Secrets or appropriate vault solutions.
+**Purpose**: Prevent credential exposure.
+**Scope**: All code repositories.
+**Responsible Role**: All Developers
+**Enforcement Mechanism**: Secret scanning tools in CI
+**Remediation Steps**: Remove exposed secrets and rotate if compromised.
+
+### Release Tagging
+**Policy**: All releases must be tagged with semantic versioning (vX.Y.Z) and include release notes.
+**Purpose**: Enable proper version tracking and communication.
+**Scope**: Production releases.
+**Responsible Role**: Release Manager
+**Enforcement Mechanism**: Automated tagging in CI/CD pipeline
+**Remediation Steps**: Create proper release tags and notes.
+
+### GitHub Pages Deploy Process
+**Policy**: Deployments to GitHub Pages require successful build and all CI checks passed.
+**Purpose**: Ensure stable production deployments.
+**Scope**: Production environment.
+**Responsible Role**: CI/CD System, Maintainers
+**Enforcement Mechanism**: Protected environment with required checks
+**Remediation Steps**: Fix build issues before deployment.
+
+### Rollback Procedure
+**Policy**: Deployments must include rollback capability within 30 minutes of activation.
+**Purpose**: Enable rapid recovery from deployment issues.
+**Scope**: Production deployments.
+**Responsible Role**: Operations Team
+**Enforcement Mechanism**: Automated rollback scripts and monitoring
+**Remediation Steps**: Execute rollback procedure if issues detected.
+
+## Localization Workflow
+
+### Urdu Translation Process
+**Policy**: Use automated machine translation followed by human review for Urdu content.
+**Purpose**: Enable multilingual access while maintaining quality.
+**Scope**: All textbook content requiring Urdu translation.
+**Responsible Role**: Translation Team, Native Speakers
+**Enforcement Mechanism**: Translation validation in content pipeline
+**Remediation Steps**: Complete human review for machine-translated content.
+
+### Versioning & UI Toggle
+**Policy**: Support chapter-level translation with UI toggle for language selection.
+**Purpose**: Enable flexible multilingual access to content.
+**Scope**: Docusaurus frontend and content structure.
+**Responsible Role**: Frontend Team, Content Engineers
+**Enforcement Mechanism**: Language toggle validation in UI
+**Remediation Steps**: Implement proper language switching functionality.
+
+## Personalization System
+
+### Signup Background Processing
+**Policy**: User hardware/software background information maps to content recommendations and difficulty level adjustments.
+**Purpose**: Tailor learning experience to user capabilities and resources.
+**Scope**: User profiles and content delivery.
+**Responsible Role**: Backend Team, Recommendation Algorithm Team
+**Enforcement Mechanism**: Personalization validation in user flow
+**Remediation Steps**: Ensure proper mapping from background to content.
+
+### Storage in Neon
+**Policy**: Store only necessary personalization data with proper encryption and consent.
+**Purpose**: Enable personalization while protecting user privacy.
+**Scope**: Neon database user profile tables.
+**Responsible Role**: Backend Team, Privacy Officer
+**Enforcement Mechanism**: Data minimization validation
+**Remediation Steps**: Remove unnecessary personalization data.
+
+### Privacy Opt-Outs
+**Policy**: Users must have ability to disable personalization and delete personalization data.
+**Purpose**: Respect user privacy preferences.
+**Scope**: User account settings.
+**Responsible Role**: Frontend Team, Backend Team
+**Enforcement Mechanism**: Opt-out functionality validation
+**Remediation Steps**: Implement personalization controls and data deletion.
+
+## Data Governance
+
+### Neon Database Policies
+**Policy**: All data stored in Neon Serverless Postgres must be encrypted at rest (AES-256) and in transit (TLS 1.3) [DEFAULT], with 365-day retention [DEFAULT].
+**Purpose**: Protect user data and comply with privacy regulations.
+**Scope**: Neon database operations.
+**Responsible Role**: Backend Team, DBA Team
+**Enforcement Mechanism**: Database security scanning and retention policies
+**Remediation Steps**: Implement proper encryption and retention controls.
+
+### Qdrant Cloud Policies
+**Policy**: Vector database content must include proper attribution and be subject to the same privacy protections as primary data.
+**Purpose**: Ensure RAG system compliance with data governance.
+**Scope**: Qdrant Cloud operations.
+**Responsible Role**: ML Team, Security Team
+**Enforcement Mechanism**: Vector database validation and monitoring
+**Remediation Steps**: Implement proper access controls and attribution.
+
+### Access Control Lists (ACLs)
+**Policy**: Implement role-based access control with principle of least privilege.
+**Purpose**: Limit data access to authorized personnel only.
+**Scope**: All database and system access.
+**Responsible Role**: Security Team, Operations Team
+**Enforcement Mechanism**: ACL validation and monitoring tools
+**Remediation Steps**: Configure proper role-based access controls.
+
+## Spec-Kit Plus Integration Guide
+
+### Validation Checks
+- `sp.specify`: Validate safety requirements and licensing compliance
+- `sp.plan`: Check for privacy and security considerations
+- `sp.tasks`: Include governance validation tasks (license, safety, privacy)
+- `sp.implement`: Verify compliance with all constitutional policies
+
+### Gating Tasks
+- `governance-check`: Validates all constitutional compliance before merge
+- `safety-warning-validation`: Ensures physical robotics content includes warnings
+- `privacy-data-validation`: Verifies minimal data collection practices
+- `license-validation`: Confirms proper licensing of content and code
+
+## Machine-Readable Policy Configuration
+
+```yaml
+# Project Constitution Policy Configuration
+license:
+  content: "CC BY-SA 4.0"  # DEFAULT
+  code: "MIT"  # DEFAULT
+  attribution_required: true
+
+branching:
+  model: "gitflow"
+  main_protected: true
+  develop_integration: true
+  feature_prefix: "feature/"
+
+ci_checks:
+  required:
+    - lint
+    - unit_tests
+    - build
+    - docs_build
+    - accessibility
+    - dependency_scan
+    - secret_scan
+  accessibility_standard: "WCAG 2.1 AA"  # DEFAULT
+
+security:
+  encryption_at_rest: "AES-256"  # DEFAULT
+  encryption_in_transit: "TLS 1.3"  # DEFAULT
+  agent_kill_switch: true
+  secrets_management: "github_secrets"
+
+privacy:
+  data_retention_days: 365  # DEFAULT
+  minimal_collection: true
+  user_consent_required: true
+  deletion_on_request: true
+
+development:
+  commit_format: "conventional_commits"
+  pr_approvals_code: 2
+  pr_approvals_content: 1
+  critical_changes_require_senior_review: true
+
+localization:
+  translation_process: "machine_then_human_review"
+  supported_languages:
+    - en
+    - ur
+
+personalization:
+  enabled: true
+  data_minimization: true
+  opt_out_supported: true
+
+safety:
+  physical_robotics_warnings_required: true
+  liability_disclaimers_required: true
+  lab_supervisor_approval_required: true
+
+rag_system:
+  chunk_size_min: 250
+  chunk_size_max: 500
+  citation_required: true
+  fallback_no_hallucination: true
+  selected_text_not_stored: true
+  model_attribution_required: true
+```
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+**Constitution Supremacy**: This constitution supersedes all other practices and guidelines in case of conflict. All development activities must align with these principles.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Amendment Process**: Changes to this constitution require:
+1. Formal proposal with rationale
+2. Community discussion period (minimum 7 days)
+3. Approval by 2/3 of core maintainers
+4. Migration plan for existing implementations
+5. Updated template files to reflect changes
+
+**Compliance Monitoring**:
+- All PRs/reviews must verify constitutional compliance
+- Complexity must be justified with clear rationale
+- Use this document as runtime development guidance
+- Regular compliance audits (quarterly)
+
+**Version**: 1.0.0 | **Ratified**: 2025-12-19 | **Last Amended**: 2025-12-19
