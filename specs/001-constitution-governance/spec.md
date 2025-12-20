@@ -61,11 +61,11 @@ A compliance officer needs to monitor ongoing adherence to constitutional standa
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide measurable, testable standards instead of vague or subjective requirements in the constitution
-- **FR-002**: System MUST include enforcement mechanisms for each constitutional policy with clear responsible roles
+- **FR-001**: System MUST provide measurable, testable standards instead of vague or subjective requirements in the constitution (Boolean pass/fail validation with numeric thresholds only where operationally critical)
+- **FR-002**: System MUST include enforcement mechanisms for each constitutional policy with clear responsible roles (automated Spec-Kit Plus validation tasks integrated into CI/CD workflows with role assignments for developers and compliance officers)
 - **FR-003**: Users MUST be able to validate constitutional compliance through automated Spec-Kit Plus validation tasks
 - **FR-004**: System MUST provide remediation steps for any constitutional non-compliance issues
-- **FR-005**: System MUST ensure machine-readable policy configuration aligns with narrative policy text
+- **FR-005**: System MUST ensure machine-readable policy configuration aligns with narrative policy text (each narrative policy statement must have a corresponding YAML configuration entry with bidirectional validation)
 
 ### Key Entities
 
@@ -77,7 +77,15 @@ A compliance officer needs to monitor ongoing adherence to constitutional standa
 
 ### Measurable Outcomes
 
-- **SC-001**: 100% of constitutional policies have measurable, testable criteria that can be validated through automation
-- **SC-002**: All constitutional policies have defined enforcement mechanisms with clear responsible roles and remediation steps
+- **SC-001**: 100% of constitutional policies have measurable, testable criteria that can be validated through automation (Boolean pass/fail validation with numeric thresholds only where operationally critical)
+- **SC-002**: All constitutional policies have defined enforcement mechanisms with clear responsible roles and remediation steps (automated Spec-Kit Plus validation tasks integrated into CI/CD workflows with role assignments for developers and compliance officers)
 - **SC-003**: 95% of compliance checks pass automatically during CI/CD workflows without manual intervention
 - **SC-004**: Governance reviewers can verify constitutional compliance through automated tools and dashboards within 5 minutes
+
+## Clarifications
+
+### Session 2025-12-21
+
+- Q: What level of precision is required for measurable and testable constitutional policies? → A: Boolean checks with clear pass/fail criteria for each policy, with specific numeric thresholds only where operationally critical (e.g., performance requirements)
+- Q: How should enforcement mechanisms be implemented? → A: Through automated Spec-Kit Plus validation tasks integrated into CI/CD workflows with clear role assignments for developers and compliance officers
+- Q: What constitutes machine-readable consistency between narrative text and YAML config? → A: Each narrative policy statement must have a corresponding YAML configuration entry that implements the same rule, with bidirectional validation to ensure alignment
