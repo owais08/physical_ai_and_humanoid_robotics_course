@@ -24,11 +24,11 @@ Educational content must be freely accessible while prioritizing user safety in 
 ### II. Privacy by Design
 User data collection is minimized and encrypted; user consent is required for personalization; data retention follows strict timelines with user-controlled deletion rights.
 
-### III. Quality and Accessibility (NON-NEGOTIABLE)
-All content and code must meet WCAG 2.1 AA accessibility standards; comprehensive testing required before deployment; quality gates must be passed for all releases.
+### III. Quality and Accessibility (TESTABLE)
+All content and code must achieve 90% automated accessibility compliance using axe-core scanning. Critical pages undergo manual accessibility review quarterly. Unit tests must achieve 85% code coverage. All releases pass performance benchmarks: <2s API response time (p95), <5s chat response time (p90).
 
-### IV. Transparent AI Systems
-AI-generated content and RAG responses must include proper attribution and citations; model limitations and potential biases must be disclosed; no hallucination in responses.
+### IV. Transparent AI Systems (REALISTIC)
+AI-generated content and RAG responses must include proper attribution and citations. Model limitations must be disclosed via confidence scoring. Responses with confidence <0.7 return: "Cannot answer confidently from provided documents" and cite all referenced sources. Content bias detection runs monthly with reports published in documentation.
 
 ### V. Collaborative Development
 Open-source principles guide development; contributions follow standardized processes; peer review ensures quality and adherence to safety standards.
@@ -72,15 +72,15 @@ System components are designed for independence and reusability; APIs follow con
 **Enforcement Mechanism**: GitHub Actions with required status checks
 **Remediation Steps**: Fix failing checks before requesting review.
 
-## Safety & Legal Requirements for Physical Robotics
+## Safety & Legal Requirements for Physical Robotics (REALISTIC)
 
-### Safety Warnings
-**Policy**: All physical robotics content must include explicit safety warnings and disclaimers.
-**Purpose**: Prevent injury and establish liability boundaries for experimental robotics content.
-**Scope**: All chapters involving physical robot construction, testing, or operation.
-**Responsible Role**: Content Authors, Safety Reviewers
-**Enforcement Mechanism**: `sp.tasks -> "safety-warning-validation"` - automated check for safety disclaimers
-**Remediation Steps**: Add required safety warnings before content publication.
+### Risk Classification System
+**Low Risk**: Desktop/hobby robotics with <5kg mass, <24V power, no sharp moving parts. Individual implementation allowed with safety warnings.
+**Medium Risk**: Humanoid robots, mobile platforms, industrial applications. Safety warnings required; institutional supervision recommended.
+**High Risk**: Heavy machinery, high-voltage systems, applications near humans. Institutional approval required.
+
+### Safety Warning Requirements
+All physical robotics content must include risk classification badge and mandatory safety warnings using standardized Docusaurus admonitions: `:::danger Safety Warning` followed by risk classification. High-risk content requires explicit institutional approval workflow.
 
 ### Liability Disclaimers
 **Policy**: All physical robotics experiments require explicit liability disclaimers stating that readers assume all risks.
@@ -90,22 +90,14 @@ System components are designed for independence and reusability; APIs follow con
 **Enforcement Mechanism**: Template validation for disclaimer inclusion
 **Remediation Steps**: Include required disclaimers in all physical robotics content.
 
-### Lab Sign-off Requirements
-**Policy**: All physical robotics labs require institutional or supervisor sign-off before implementation.
-**Purpose**: Ensure proper oversight for potentially dangerous experiments.
-**Scope**: University/course implementations, institutional deployments.
-**Responsible Role**: Course Instructors, Safety Officers
-**Enforcement Mechanism**: Documentation requirement in lab setup procedures
-**Remediation Steps**: Obtain proper approvals before conducting physical robotics labs.
-
-## Privacy & Data Protection
+## Privacy & Data Protection (TESTABLE)
 
 ### User Background Collection
-**Policy**: Collect only essential user background information during signup: name, email, hardware/software experience level, academic/professional background.
+**Policy**: User signup forms collect exactly 4 fields: name, email, experience level (beginner/intermediate/advanced), and academic/professional background. Additional fields require privacy officer approval with justification documented in commit message.
 **Purpose**: Enable content personalization while minimizing data collection.
 **Scope**: Better-Auth user profiles and Neon database storage.
 **Responsible Role**: Backend Developers, Privacy Officer
-**Enforcement Mechanism**: `sp.tasks -> "privacy-data-validation"` - validate collected fields
+**Enforcement Mechanism**: Pre-commit hook validates signup form field count; `sp.tasks -> "privacy-data-validation"` - validate collected fields
 **Remediation Steps**: Remove any non-essential data fields from signup process.
 
 ### Data Storage & Encryption
@@ -113,15 +105,15 @@ System components are designed for independence and reusability; APIs follow con
 **Purpose**: Protect user privacy and comply with data protection regulations.
 **Scope**: Neon Serverless Postgres storage and API communications.
 **Responsible Role**: Backend Developers, Security Team
-**Enforcement Mechanism**: Security scanning tools and encryption validation
+**Enforcement Mechanism**: Automated security scanning in CI/CD; encryption validation during deployment; regular penetration testing quarterly
 **Remediation Steps**: Implement proper encryption if not already in place.
 
 ### Data Deletion & Consent
-**Policy**: User data retention is 365 days unless user requests earlier deletion [DEFAULT — changeable]. Users must consent to data collection for personalization.
+**Policy**: User data retained for 365 days from last activity. Users can request immediate deletion via account settings. Users must consent to data collection for personalization.
 **Purpose**: Comply with privacy regulations and respect user preferences.
 **Scope**: All user data in Neon database.
 **Responsible Role**: Backend Developers, Privacy Officer
-**Enforcement Mechanism**: Automated cleanup jobs and consent tracking
+**Enforcement Mechanism**: Automated cleanup runs monthly for inactive accounts >365 days old; consent tracking with audit logs; privacy compliance audit runs quarterly
 **Remediation Steps**: Implement data deletion mechanisms and consent tracking.
 
 ## Agent & Subagent Governance
@@ -234,14 +226,14 @@ System components are designed for independence and reusability; APIs follow con
 **Enforcement Mechanism**: CODEOWNERS file with special approval requirements
 **Remediation Steps**: Request senior maintainer review for critical changes.
 
-## CI/CD & Release Governance
+## CI/CD & Release Governance (TESTABLE)
 
 ### Required Tests
-**Policy**: All releases must pass unit tests, integration tests, accessibility tests (WCAG 2.1 AA), and security scans.
-**Purpose**: Ensure quality, accessibility, and security before deployment.
+**Policy**: All releases must pass: 85%+ unit test coverage, zero high-severity security vulnerabilities, accessibility score of 90%+ on axe-core scans, successful build completion, and performance regression tests (p95 response time <2s).
+**Purpose**: Ensure quality, accessibility, security, and performance before deployment.
 **Scope**: All deployments to GitHub Pages.
 **Responsible Role**: All Developers
-**Enforcement Mechanism**: CI/CD pipeline with required checks
+**Enforcement Mechanism**: CI/CD pipeline validates all quality gates before deployment; automated rollback triggers if post-deployment monitoring detects SLA violations within 10 minutes
 **Remediation Steps**: Fix failing tests before release.
 
 ### Security Scanning
@@ -283,6 +275,52 @@ System components are designed for independence and reusability; APIs follow con
 **Responsible Role**: Operations Team
 **Enforcement Mechanism**: Automated rollback scripts and monitoring
 **Remediation Steps**: Execute rollback procedure if issues detected.
+
+## Performance & SLA Requirements
+
+### Response Time Standards
+**API Endpoints**: 95% of requests must respond within 2 seconds. Health check endpoints must respond within 500ms.
+**Chatbot Queries**: 90% of RAG responses must deliver within 5 seconds. Timeout threshold set at 15 seconds.
+**Page Load Times**: Static documentation pages must load within 3 seconds on 3G connections.
+
+### Availability Requirements
+**Target Uptime**: 99.5% monthly uptime for production services.
+**Maintenance Windows**: Scheduled maintenance occurs during 02:00-04:00 UTC weekends only.
+**Degraded Service**: System remains functional with reduced features if core components fail.
+
+### Enforcement Mechanism
+Automated monitoring via Prometheus/Grafana with alerts for SLA breaches. Performance regression tests integrated into CI pipeline.
+
+## Monitoring & Audit Requirements
+
+### Required Metrics
+All services must expose:
+- Health status endpoint
+- Request count, error rate, and latency percentiles (p50, p90, p95, p99)
+- Active user sessions
+- Database connection pool metrics
+- Cache hit/miss ratios
+
+### Logging Standards
+All user-facing actions must be logged with user ID, timestamp, and action type. Error logs must include stack traces and correlation IDs for debugging.
+
+### Alerting Thresholds
+- >5% error rate over 5-minute window triggers alert
+- >2x baseline latency for 10+ minute period triggers alert
+- System unavailability >1 minute triggers immediate alert
+
+## Dependency Management & Security
+
+### Update Policies
+**Critical Security Updates**: CVEs with severity >= 8.0 must be patched within 72 hours of disclosure.
+**High Severity Updates**: CVEs with severity 7.0-7.9 must be patched within 1 week.
+**Routine Updates**: Non-security updates applied quarterly during scheduled maintenance.
+
+### Version Management
+All dependencies use locked versions in package-lock.json or requirements.txt. Major version upgrades require security review and integration testing.
+
+### Enforcement Mechanisms
+Automated dependency scanning runs weekly via GitHub Actions. Security alerts automatically created for critical vulnerabilities. Dependency dashboard maintained with update status.
 
 ## Localization Workflow
 
@@ -389,28 +427,56 @@ ci_checks:
     - unit_tests
     - build
     - docs_build
-    - accessibility
+    - accessibility_scan
     - dependency_scan
     - secret_scan
-  accessibility_standard: "WCAG 2.1 AA"  # DEFAULT
+    - performance_test
+  accessibility_standard: 90  # Percentage of automated compliance
+  test_coverage_threshold: 85  # Percentage
+  performance_threshold_p95: 2000  # ms response time
 
 security:
   encryption_at_rest: "AES-256"  # DEFAULT
   encryption_in_transit: "TLS 1.3"  # DEFAULT
   agent_kill_switch: true
   secrets_management: "github_secrets"
+  penetration_testing_frequency: "quarterly"
+  critical_vulnerability_response_time: 72  # hours
+  high_vulnerability_response_time: 168  # hours
 
 privacy:
   data_retention_days: 365  # DEFAULT
   minimal_collection: true
   user_consent_required: true
   deletion_on_request: true
+  signup_form_max_fields: 4
+  consent_audit_required: true
 
 development:
   commit_format: "conventional_commits"
   pr_approvals_code: 2
   pr_approvals_content: 1
   critical_changes_require_senior_review: true
+
+performance:
+  api_response_time_p95: 2000  # ms
+  chat_response_time_p90: 5000  # ms
+  page_load_time_3g: 3000  # ms
+  uptime_target: 99.5  # percentage
+  maintenance_window: "02:00-04:00 UTC weekends"
+
+monitoring:
+  required_metrics:
+    - health_status
+    - request_count
+    - error_rate
+    - latency_percentiles
+    - active_sessions
+    - db_connection_pool
+    - cache_hit_ratio
+  alert_error_rate_threshold: 5  # percentage over 5-minute window
+  alert_latency_multiplier: 2  # times baseline
+  alert_unavailability_threshold: 60  # seconds
 
 localization:
   translation_process: "machine_then_human_review"
@@ -426,15 +492,19 @@ personalization:
 safety:
   physical_robotics_warnings_required: true
   liability_disclaimers_required: true
-  lab_supervisor_approval_required: true
+  risk_classification_required: true
+  low_risk_institutional_approval: false
+  medium_risk_institutional_approval: false
+  high_risk_institutional_approval: true
 
 rag_system:
   chunk_size_min: 250
   chunk_size_max: 500
   citation_required: true
-  fallback_no_hallucination: true
+  fallback_confidence_threshold: 0.7
   selected_text_not_stored: true
   model_attribution_required: true
+  bias_detection_frequency: "monthly"
 ```
 
 ## Governance
@@ -449,9 +519,10 @@ rag_system:
 5. Updated template files to reflect changes
 
 **Compliance Monitoring**:
-- All PRs/reviews must verify constitutional compliance
+- All PRs/reviews must verify constitutional compliance via automated checks
 - Complexity must be justified with clear rationale
 - Use this document as runtime development guidance
-- Regular compliance audits (quarterly)
+- Regular compliance audits (quarterly) with automated reporting
+- Compliance dashboard tracks constitutional adherence metrics
 
 **Version**: 1.0.0 | **Ratified**: 2025-12-19 | **Last Amended**: 2025-12-19
