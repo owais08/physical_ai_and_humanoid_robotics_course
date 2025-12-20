@@ -1,8 +1,8 @@
-# Specification Quality Checklist: Governance Standards Review
+# Specification Quality Checklist: Constitution Governance Standards
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: 2025-12-21
-**Feature**: [Link to spec.md](../spec.md)
+**Feature**: specs/001-constitution-governance/spec.md
 
 ## Content Quality
 
@@ -31,4 +31,4 @@
 
 ## Notes
 
-- All items have been validated and meet the required standards.
+- Items marked complete - specification is ready for planning
