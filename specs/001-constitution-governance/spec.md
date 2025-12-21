@@ -56,6 +56,8 @@ A compliance officer needs to monitor ongoing adherence to constitutional standa
 - What happens when constitutional standards conflict with each other?
 - How does the system handle emergency situations where normal compliance processes need to be bypassed?
 - What if automated validation tools are unavailable or produce false results?
+- How does the system handle failures of external services (CI/CD systems, database services, monitoring tools)?
+- What fallback procedures are in place when authentication services, notification systems, or data storage are unavailable?
 
 ## Requirements *(mandatory)*
 
@@ -66,12 +68,31 @@ A compliance officer needs to monitor ongoing adherence to constitutional standa
 - **FR-003**: Users MUST be able to validate constitutional compliance through automated Spec-Kit Plus validation tasks
 - **FR-004**: System MUST provide remediation steps for any constitutional non-compliance issues
 - **FR-005**: System MUST ensure machine-readable policy configuration aligns with narrative policy text (each narrative policy statement must have a corresponding YAML configuration entry with bidirectional validation)
+- **FR-006**: System MUST handle large volumes of data to prevent future scalability issues
+
+### Out of Scope
+
+- Advanced ML model governance
+- Hardware-specific compliance
+- Real-time physical robot monitoring
+- Individual developer productivity metrics
+- Marketing analytics
+- Financial reporting
+- Third-party vendor management
+- External audit processes
+- Legal contract management
 
 ### Key Entities
 
 - **Constitution Policy**: A governance rule or standard that defines acceptable behavior, requirements, or constraints for the project
 - **Enforcement Mechanism**: A process, tool, or system component that validates compliance with constitutional policies
 - **Validation Task**: An automated check that verifies adherence to constitutional standards during development workflows
+
+### Non-Functional Requirements
+
+- **NFR-001**: System MUST support horizontal scaling capability to accommodate growth
+- **NFR-002**: All UI components MUST define error, empty, and loading states to provide clear user feedback
+- **NFR-003**: System MUST implement fallback procedures for external service failures to maintain operational continuity
 
 ## Success Criteria *(mandatory)*
 
@@ -81,6 +102,9 @@ A compliance officer needs to monitor ongoing adherence to constitutional standa
 - **SC-002**: All constitutional policies have defined enforcement mechanisms with clear responsible roles and remediation steps (automated Spec-Kit Plus validation tasks integrated into CI/CD workflows with role assignments for developers and compliance officers)
 - **SC-003**: 95% of compliance checks pass automatically during CI/CD workflows without manual intervention
 - **SC-004**: Governance reviewers can verify constitutional compliance through automated tools and dashboards within 5 minutes
+- **SC-005**: System demonstrates horizontal scaling capability and can handle large data volumes as defined in requirements
+- **SC-006**: All UI components properly display error, empty, and loading states as specified in non-functional requirements
+- **SC-007**: System maintains operational continuity with defined fallback procedures during external service failures
 
 ## Clarifications
 
@@ -89,3 +113,8 @@ A compliance officer needs to monitor ongoing adherence to constitutional standa
 - Q: What level of precision is required for measurable and testable constitutional policies? → A: Boolean checks with clear pass/fail criteria for each policy, with specific numeric thresholds only where operationally critical (e.g., performance requirements)
 - Q: How should enforcement mechanisms be implemented? → A: Through automated Spec-Kit Plus validation tasks integrated into CI/CD workflows with clear role assignments for developers and compliance officers
 - Q: What constitutes machine-readable consistency between narrative text and YAML config? → A: Each narrative policy statement must have a corresponding YAML configuration entry that implements the same rule, with bidirectional validation to ensure alignment
+- Q: What should be explicitly out of scope for this governance system? → A: Define explicit out-of-scope items
+- Q: What are the data volume assumptions for this system? → A: handle large volumes of data to prevent future issues
+- Q: How should error/empty/loading states be handled in the system? → A: Define error/empty/loading states for all UI components
+- Q: What are the scalability requirements? → A: Scalability requirements should include horizontal scaling capability
+- Q: How should external service failure modes be addressed? → A: Define external service failure modes with fallback procedures
